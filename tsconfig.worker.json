@@ -1,0 +1,8 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		// No DOM. src/shared is in this program and in the browser's, so it can use only what both have.
+		"lib": ["es2025"]
+	},
+	"include": ["src/worker", "src/shared", "cloudflare.config.ts", ".cloudflare/types"]
+}

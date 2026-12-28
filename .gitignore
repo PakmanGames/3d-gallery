@@ -1,0 +1,12 @@
+node_modules/
+.cloudflare/
+test-results/
+*.tsbuildinfo
+
+# The repo is public. scripts/guard-no-artwork.ts fails CI when one of these is tracked anyway.
+*.glb
+*.gltf
+*.blend
+*.blend[0-9]*
+.env*
+.dev.vars*

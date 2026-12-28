@@ -139,20 +139,20 @@ The owner asked for ten plain cubes, numbered 1 to 10 and made in Blender, to st
 
 ### Step 1: `chore(repo): add toolchain, CI, guards, and limits`
 
-- [ ] Files: `package.json`, `pnpm-lock.yaml`, `biome.json`, `tsconfig.*.json`, `vite.config.ts`, `cloudflare.config.ts`, `index.html`, `public/404.html`, `src/app/main.ts`, `src/worker/index.ts`, `src/shared/limits.ts`, `scripts/guard-no-artwork.ts`, `scripts/size.ts`, `playwright.config.ts`, `.github/workflows/ci.yml`, `.github/actions/setup/action.yml`, `.gitignore`, `docs/measurements.md`.
-- [ ] Change: an empty Vite site and an empty Worker that build, lint, test, and run locally on exact pinned versions.
+- [x] Files: `package.json`, `pnpm-lock.yaml`, `biome.json`, `tsconfig.json`, `tsconfig.*.json`, `pnpm-workspace.yaml`, `vite.config.ts`, `cloudflare.config.ts`, `index.html`, `public/404.html`, `src/app/main.ts`, `src/worker/index.ts`, `src/shared/limits.ts`, `scripts/guard-no-artwork.ts`, `scripts/size.ts`, `playwright.config.ts`, `e2e/site.spec.ts`, `.github/workflows/ci.yml`, `.github/actions/setup/action.yml`, `.gitignore`, `docs/measurements.md`.
+- [x] Change: an empty Vite site and an empty Worker that build, lint, test, and run locally on exact pinned versions.
   `vite.config.ts` defines `__THREE_DEVTOOLS__` as `undefined` from the first commit.
   `src/shared/limits.ts` holds the provisional limits from the design document.
-  `biome.json` enforces the module table's import rules with `noRestrictedImports`.
+  `biome.json` enforces the module table's import rules with `noRestrictedImports`, and with `noNodejsModules` for bare Node names such as `fs`.
   Playwright runs inside one pinned container image.
-  A guard fails CI when a `.glb`, a `.blend`, a `.env` file, or a `.dev.vars` file with any suffix is tracked.
-- [ ] Before pinning: run `npm view` for every package in the design document's stack table and pin what is current that day.
+  A guard fails CI when a `.glb`, a `.gltf`, a `.blend`, a `.env` file, or a `.dev.vars` file with any suffix is tracked.
+- [x] Before pinning: run `npm view` for every package in the design document's stack table and pin what is current that day.
   If `cf` 1.x or Vite plugin 2 fails to build an empty Worker, switch to Vite plugin 1 with Wrangler 4 and record the switch in `docs/measurements.md`.
 - [ ] Result you see: `pnpm dev` serves a titled page, and CI is green on the first push.
-- [ ] Unit: the guard rejects a planted `.glb`, `.blend`, `.env`, `.env.local`, `.dev.vars`, and `.dev.vars.content`.
+- [x] Unit: the guard rejects a planted `.glb`, `.blend`, `.env`, `.env.local`, `.dev.vars`, and `.dev.vars.content`.
   A planted import from `src/shell` to `src/exhibits` fails lint.
-- [ ] Live: on the built site under local preview, `GET /` returns 200, `GET /nope` returns status 404 with the 404 page body, and `GET /api/nope` returns a JSON 404.
-- [ ] Perf: gzip bytes of the initial script.
+- [x] Live: on the built site under local preview, `GET /` returns 200, `GET /nope` returns status 404 with the 404 page body, and `GET /api/nope` returns a JSON 404.
+- [x] Perf: gzip bytes of the initial script.
   Probe: `scripts/size.ts` in CI.
   Baseline: this step sets it.
   Fails over 300,000 bytes.
