@@ -159,19 +159,19 @@ The owner asked for ten plain cubes, numbered 1 to 10 and made in Blender, to st
 
 ### Step 2: `feat(cli): add museum measure`
 
-- [ ] Files: `cli/museum.ts`, `cli/measure.ts`, `src/shared/limits.ts`, `scripts/placeholder-cubes.py`, `.gitignore`, `docs/export-from-blender.md`.
-- [ ] Change: `pnpm museum measure <file.glb>` reads one model and prints triangles, draw calls, textures and their sizes, estimated GPU bytes, lights and their intensities, animation clips, skins, extensions, bounds, and a verdict against the provisional limits.
+- [x] Files: `cli/museum.ts`, `cli/measure.ts`, `src/shared/limits.ts`, `scripts/placeholder-cubes.py`, `.gitignore`, `docs/export-from-blender.md`.
+- [x] Change: `pnpm museum measure <file.glb>` reads one model and prints triangles, draw calls, textures and their sizes, estimated GPU bytes, lights and their intensities, animation clips, skins, extensions, bounds, and a verdict against the provisional limits.
   It writes nothing.
   The export guide lists the Blender exporter settings, with Lighting Mode set to Unitless, what does not survive export, and what staging will refuse.
   It also points to the limits in `src/shared/limits.ts`, because the models do not exist yet and are built to fit them, and it says that PR5 and PR6 may still lower them.
   `pnpm cubes` runs `scripts/placeholder-cubes.py` in Blender without a window and writes the ten placeholder cubes to the git-ignored folder `models/cubes/`.
   The script exports with the settings of the guide.
-- [ ] Result you see: one table per file, with each problem on its own line.
-- [ ] Unit: the counts are exact on generated models: a cube, a textured mesh, a lit scene, and an animated mesh.
-- [ ] Live: the command runs from a shell on three generated models in a temporary folder: a cube, a lit scene, and a mesh over the triangle limit.
+- [x] Result you see: one table per file, with each problem on its own line.
+- [x] Unit: the counts are exact on generated models: a cube, a textured mesh, a lit scene, and an animated mesh.
+- [x] Live: the command runs from a shell on three generated models in a temporary folder: a cube, a lit scene, and a mesh over the triangle limit.
   Pass: each run prints one table, the third names the triangle limit as a problem, and the repo holds no new file.
   The command also runs on each of the ten cubes that Blender wrote, and each verdict passes the limits for an `object`.
-- [ ] Perf: run time on a generated 63 MiB model.
+- [x] Perf: run time on a generated 63 MiB model.
   Probe: `time`.
   Baseline: this step sets it.
   Fails over 30 s.

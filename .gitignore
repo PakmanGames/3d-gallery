@@ -2,6 +2,8 @@ node_modules/
 .cloudflare/
 test-results/
 *.tsbuildinfo
+# Written by `pnpm cubes`.
+/models/
 
 # The repo is public. scripts/guard-no-artwork.ts fails CI when one of these is tracked anyway.
 *.glb

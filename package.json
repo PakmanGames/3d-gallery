@@ -19,11 +19,15 @@
 		"typecheck": "CF_SEND_TELEMETRY=false cf workers types && tsc -b",
 		"test": "vitest run",
 		"size": "node scripts/size.ts",
-		"e2e": "playwright test"
+		"e2e": "playwright test",
+		"museum": "node cli/museum.ts",
+		"cubes": "\"${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}\" --background --factory-startup --python-exit-code 1 --python scripts/placeholder-cubes.py"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",
 		"@cloudflare/vite-plugin": "2.2.3",
+		"@gltf-transform/core": "4.5.1",
+		"@gltf-transform/extensions": "4.5.1",
 		"@playwright/test": "1.66.1",
 		"@types/node": "24.19.5",
 		"cf": "1.4.0",
