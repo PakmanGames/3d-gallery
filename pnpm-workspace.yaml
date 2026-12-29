@@ -1,0 +1,3 @@
+allowBuilds:
+  # Its script fetches the binary for this platform when the install left it out. pnpm never leaves it out.
+  workerd: false

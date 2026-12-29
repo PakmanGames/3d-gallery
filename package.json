@@ -1,0 +1,38 @@
+{
+	"name": "3d-gallery",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@12.31.0",
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "24.x",
+			"onFail": "download"
+		}
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"guard": "node scripts/guard-no-artwork.ts",
+		"lint": "biome check",
+		"typecheck": "CF_SEND_TELEMETRY=false cf workers types && tsc -b",
+		"test": "vitest run",
+		"size": "node scripts/size.ts",
+		"e2e": "playwright test",
+		"museum": "node cli/museum.ts",
+		"cubes": "\"${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}\" --background --factory-startup --python-exit-code 1 --python scripts/placeholder-cubes.py"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12",
+		"@cloudflare/vite-plugin": "2.2.3",
+		"@gltf-transform/core": "4.5.1",
+		"@gltf-transform/extensions": "4.5.1",
+		"@playwright/test": "1.66.1",
+		"@types/node": "24.19.5",
+		"cf": "1.4.0",
+		"typescript": "7.1.2",
+		"vite": "8.4.6",
+		"vitest": "5.1.2"
+	}
+}

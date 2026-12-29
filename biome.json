@@ -1,0 +1,80 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": { "includes": ["**", "!**/*.md"] },
+	"formatter": { "lineWidth": 120 },
+	"overrides": [
+		{
+			"includes": ["src/shared/**"],
+			"linter": {
+				"rules": {
+					"correctness": { "noNodejsModules": "error" },
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"patterns": [
+									{
+										"group": ["three", "three/**", "node:*", "node:*/**"],
+										"message": "src/shared runs in browsers, the Worker, and Node, so it imports neither three.js nor Node APIs."
+									}
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		{
+			"includes": ["src/plan/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"patterns": [
+									{ "group": ["three", "three/**"], "message": "src/plan is pure data and does not import three.js." }
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		{
+			"includes": ["src/shell/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"patterns": [
+									{ "group": ["**/exhibits", "**/exhibits/**"], "message": "The building does not know the exhibits." }
+								]
+							}
+						}
+					}
+				}
+			}
+		},
+		{
+			"includes": ["src/exhibits/**"],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"patterns": [
+									{ "group": ["**/shell", "**/shell/**"], "message": "An exhibit does not know the building." }
+								]
+							}
+						}
+					}
+				}
+			}
+		}
+	]
+}

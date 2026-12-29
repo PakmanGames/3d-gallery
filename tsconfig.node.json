@@ -1,0 +1,8 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"types": ["node"]
+	},
+	"include": ["*.ts", "cli", "e2e", "fixtures", "scripts", "vite"],
+	"exclude": ["cloudflare.config.ts"]
+}

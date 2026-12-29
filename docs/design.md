@@ -196,7 +196,7 @@ Each module has one job and one rule about what it must not do.
 | `src/ui` | HTML templates, the HUD, the placard, the menu | Read the scene |
 | `vite` | Manifest assembly and page prerendering | Run in the browser |
 
-Biome's `noRestrictedImports` rule enforces the import rules in CI.
+Biome's `noRestrictedImports` rule enforces the import rules in CI, and `noNodejsModules` covers bare Node names such as `fs`.
 A planted import from `src/shell` to `src/exhibits` failed lint under Biome 2.6.12 (measured).
 
 The browser app has two halves.

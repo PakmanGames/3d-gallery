@@ -139,39 +139,39 @@ The owner asked for ten plain cubes, numbered 1 to 10 and made in Blender, to st
 
 ### Step 1: `chore(repo): add toolchain, CI, guards, and limits`
 
-- [ ] Files: `package.json`, `pnpm-lock.yaml`, `biome.json`, `tsconfig.*.json`, `vite.config.ts`, `cloudflare.config.ts`, `index.html`, `public/404.html`, `src/app/main.ts`, `src/worker/index.ts`, `src/shared/limits.ts`, `scripts/guard-no-artwork.ts`, `scripts/size.ts`, `playwright.config.ts`, `.github/workflows/ci.yml`, `.github/actions/setup/action.yml`, `.gitignore`, `docs/measurements.md`.
-- [ ] Change: an empty Vite site and an empty Worker that build, lint, test, and run locally on exact pinned versions.
+- [x] Files: `package.json`, `pnpm-lock.yaml`, `biome.json`, `tsconfig.json`, `tsconfig.*.json`, `pnpm-workspace.yaml`, `vite.config.ts`, `cloudflare.config.ts`, `index.html`, `public/404.html`, `src/app/main.ts`, `src/worker/index.ts`, `src/shared/limits.ts`, `scripts/guard-no-artwork.ts`, `scripts/size.ts`, `playwright.config.ts`, `e2e/site.spec.ts`, `.github/workflows/ci.yml`, `.github/actions/setup/action.yml`, `.gitignore`, `docs/measurements.md`.
+- [x] Change: an empty Vite site and an empty Worker that build, lint, test, and run locally on exact pinned versions.
   `vite.config.ts` defines `__THREE_DEVTOOLS__` as `undefined` from the first commit.
   `src/shared/limits.ts` holds the provisional limits from the design document.
-  `biome.json` enforces the module table's import rules with `noRestrictedImports`.
+  `biome.json` enforces the module table's import rules with `noRestrictedImports`, and with `noNodejsModules` for bare Node names such as `fs`.
   Playwright runs inside one pinned container image.
-  A guard fails CI when a `.glb`, a `.blend`, a `.env` file, or a `.dev.vars` file with any suffix is tracked.
-- [ ] Before pinning: run `npm view` for every package in the design document's stack table and pin what is current that day.
+  A guard fails CI when a `.glb`, a `.gltf`, a `.blend`, a `.env` file, or a `.dev.vars` file with any suffix is tracked.
+- [x] Before pinning: run `npm view` for every package in the design document's stack table and pin what is current that day.
   If `cf` 1.x or Vite plugin 2 fails to build an empty Worker, switch to Vite plugin 1 with Wrangler 4 and record the switch in `docs/measurements.md`.
 - [ ] Result you see: `pnpm dev` serves a titled page, and CI is green on the first push.
-- [ ] Unit: the guard rejects a planted `.glb`, `.blend`, `.env`, `.env.local`, `.dev.vars`, and `.dev.vars.content`.
+- [x] Unit: the guard rejects a planted `.glb`, `.blend`, `.env`, `.env.local`, `.dev.vars`, and `.dev.vars.content`.
   A planted import from `src/shell` to `src/exhibits` fails lint.
-- [ ] Live: on the built site under local preview, `GET /` returns 200, `GET /nope` returns status 404 with the 404 page body, and `GET /api/nope` returns a JSON 404.
-- [ ] Perf: gzip bytes of the initial script.
+- [x] Live: on the built site under local preview, `GET /` returns 200, `GET /nope` returns status 404 with the 404 page body, and `GET /api/nope` returns a JSON 404.
+- [x] Perf: gzip bytes of the initial script.
   Probe: `scripts/size.ts` in CI.
   Baseline: this step sets it.
   Fails over 300,000 bytes.
 
 ### Step 2: `feat(cli): add museum measure`
 
-- [ ] Files: `cli/museum.ts`, `cli/measure.ts`, `src/shared/limits.ts`, `scripts/placeholder-cubes.py`, `.gitignore`, `docs/export-from-blender.md`.
-- [ ] Change: `pnpm museum measure <file.glb>` reads one model and prints triangles, draw calls, textures and their sizes, estimated GPU bytes, lights and their intensities, animation clips, skins, extensions, bounds, and a verdict against the provisional limits.
+- [x] Files: `cli/museum.ts`, `cli/measure.ts`, `src/shared/limits.ts`, `scripts/placeholder-cubes.py`, `.gitignore`, `docs/export-from-blender.md`.
+- [x] Change: `pnpm museum measure <file.glb>` reads one model and prints triangles, draw calls, textures and their sizes, estimated GPU bytes, lights and their intensities, animation clips, skins, extensions, bounds, and a verdict against the provisional limits.
   It writes nothing.
   The export guide lists the Blender exporter settings, with Lighting Mode set to Unitless, what does not survive export, and what staging will refuse.
   It also points to the limits in `src/shared/limits.ts`, because the models do not exist yet and are built to fit them, and it says that PR5 and PR6 may still lower them.
   `pnpm cubes` runs `scripts/placeholder-cubes.py` in Blender without a window and writes the ten placeholder cubes to the git-ignored folder `models/cubes/`.
   The script exports with the settings of the guide.
-- [ ] Result you see: one table per file, with each problem on its own line.
-- [ ] Unit: the counts are exact on generated models: a cube, a textured mesh, a lit scene, and an animated mesh.
-- [ ] Live: the command runs from a shell on three generated models in a temporary folder: a cube, a lit scene, and a mesh over the triangle limit.
+- [x] Result you see: one table per file, with each problem on its own line.
+- [x] Unit: the counts are exact on generated models: a cube, a textured mesh, a lit scene, and an animated mesh.
+- [x] Live: the command runs from a shell on three generated models in a temporary folder: a cube, a lit scene, and a mesh over the triangle limit.
   Pass: each run prints one table, the third names the triangle limit as a problem, and the repo holds no new file.
   The command also runs on each of the ten cubes that Blender wrote, and each verdict passes the limits for an `object`.
-- [ ] Perf: run time on a generated 63 MiB model.
+- [x] Perf: run time on a generated 63 MiB model.
   Probe: `time`.
   Baseline: this step sets it.
   Fails over 30 s.

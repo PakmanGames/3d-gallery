@@ -1,0 +1,10 @@
+name: Setup
+description: Install pnpm, then Node and every package at the versions in the lockfile
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      with:
+        cache: true
+    - run: pnpm install --frozen-lockfile
+      shell: bash
